@@ -117,7 +117,7 @@ function Get-Package($entry, [scriptblock]$say) {          # downloads and unpac
         & $say ("downloading " + $entry.name + " (" + [math]::Round($entry.size / 1MB, 1) + " MB)...")
         $wc = New-Object System.Net.WebClient
         try {
-            $task = $wc.DownloadFileTaskAsync($entry.url, $zip)
+            $task = $wc.DownloadFileTaskAsync(($entry.url + "?v=" + $entry.sha256), $zip)        # the checksum in the address makes GitHub serve this exact build, not an older cached one
             while (-not $task.IsCompleted) {
                 Start-Sleep -Milliseconds 40
                 $got = if (Test-Path $zip) { (Get-Item $zip).Length } else { 0 }
@@ -226,7 +226,7 @@ function Update-Manager([scriptblock]$say) {              # replaces this app's 
     New-Item -ItemType Directory -Force $tmp | Out-Null
     try {
         $zip = Join-Path $tmp "manager.zip"
-        if ($Online) { Invoke-WebRequest -Uri $c.manager.url -OutFile $zip -UseBasicParsing -TimeoutSec 120 }
+        if ($Online) { Invoke-WebRequest -Uri ($c.manager.url + "?v=" + $c.manager.sha256) -OutFile $zip -UseBasicParsing -TimeoutSec 120 }
         else { Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $Catalog) $c.manager.file) -Destination $zip }
         if ($c.manager.sha256 -and (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne "$($c.manager.sha256)".ToUpper()) { throw "The Mod Manager download is damaged (checksum does not match)." }
         Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $tmp "x") -Force
