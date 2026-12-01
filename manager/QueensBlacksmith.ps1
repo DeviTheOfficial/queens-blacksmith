@@ -6,7 +6,7 @@ param([string]$Catalog = "", [string]$GameDir = "", [string]$SelfTest = "", [str
       [string]$SavesDir = "", [string]$BackupDir = "", [string]$Auto = "", [string]$Zip = "", [switch]$Test)
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"      # the built-in download bar makes web requests many times slower
-$AppVersion = "2.1.0"
+$AppVersion = "2.2.0"
 $Repo = "DeviTheOfficial/queens-blacksmith"
 $Branch = "main"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -375,18 +375,21 @@ $xaml = @'
             <Button x:Name="BtnBackup" Style="{StaticResource BtnQuiet}" Content="Back up my saves" Margin="0,2"/>
             <Button x:Name="BtnFromFile" Style="{StaticResource BtnQuiet}" Content="Install a mod from a file..." Margin="0,2"/>
             <Button x:Name="BtnSupport" Style="{StaticResource BtnQuiet}" Content="Copy info for a bug report" Margin="0,2"/>
-            <TextBlock Text="OPEN" Foreground="{StaticResource GoldDim}" FontSize="11" FontWeight="Bold" Margin="4,8,0,2"/>
-            <UniformGrid Columns="2">
-              <Button x:Name="BtnFolder" Style="{StaticResource BtnQuiet}" Content="Game" Margin="0,2,2,2" Padding="4,4"/>
-              <Button x:Name="BtnSaves" Style="{StaticResource BtnQuiet}" Content="Saves" Margin="2,2,0,2" Padding="4,4"/>
-              <Button x:Name="BtnShots" Style="{StaticResource BtnQuiet}" Content="Screenshots" Margin="0,2,2,2" Padding="4,4"/>
-              <Button x:Name="BtnGameLog" Style="{StaticResource BtnQuiet}" Content="Game log" Margin="2,2,0,2" Padding="4,4"/>
+            <UniformGrid Columns="4" Margin="0,4,0,0">
+              <Button x:Name="BtnFolder" Style="{StaticResource BtnQuiet}" Content="Game" Margin="0,2,2,2" Padding="0,4" FontSize="11" ToolTip="Open the game folder"/>
+              <Button x:Name="BtnSaves" Style="{StaticResource BtnQuiet}" Content="Saves" Margin="1,2" Padding="0,4" FontSize="11" ToolTip="Open the save folder"/>
+              <Button x:Name="BtnShots" Style="{StaticResource BtnQuiet}" Content="Shots" Margin="1,2" Padding="0,4" FontSize="11" ToolTip="Open the screenshots folder"/>
+              <Button x:Name="BtnGameLog" Style="{StaticResource BtnQuiet}" Content="Log" Margin="2,2,0,2" Padding="0,4" FontSize="11" ToolTip="Open the game's mod log"/>
             </UniformGrid>
-            <Button x:Name="BtnBrowse" Style="{StaticResource BtnQuiet}" Content="Change game folder..." Margin="0,8,0,2"/>
+            <Button x:Name="BtnBrowse" Style="{StaticResource BtnQuiet}" Content="Change game folder..." Margin="0,2"/>
             <TextBlock x:Name="GameText" Foreground="{StaticResource Dim}" FontSize="11" TextWrapping="Wrap" Margin="2,8,0,0"/>
             <TextBlock x:Name="LoaderText" Foreground="{StaticResource Dim}" FontSize="11" TextWrapping="Wrap" Margin="2,6,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+              <Image x:Name="Avatar" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource Gold}"><Run Text="Mods by the"/><LineBreak/><Run Text="Queen's Blacksmith" FontWeight="Bold"/></TextBlock>
+            </StackPanel>
           </StackPanel>
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ScrollViewer VerticalScrollBarVisibility="Hidden">
             <StackPanel Margin="0,10,0,0">
               <TextBlock Text="LIBRARY" Foreground="{StaticResource GoldDim}" FontSize="11" FontWeight="Bold" Margin="16,4,0,4"/>
               <StackPanel x:Name="NavLibrary"/>
@@ -511,7 +514,7 @@ $ui = @{}
 foreach ($n in "HeaderImage", "HeaderText", "VersionText", "BtnBackup", "BtnFolder", "BtnBrowse", "BtnBrowse2", "GameText", "LoaderText", "NavLibrary", "NavCategories",
                "ListTitle", "SearchHint", "SearchBox", "NoGame", "Cards", "EmptyText", "Details", "DImage", "DName", "DMeta", "DStatus", "DTag", "DDesc", "DMain", "DToggle",
                "DRemove", "DPage", "BtnSelected", "BtnUpdateAll", "BtnRefresh", "BtnLog", "StatusText", "Bar", "BtnPlay", "LogBox",
-               "BtnSelfUpdate", "BtnFromFile", "BtnSupport", "BtnSaves", "BtnShots", "BtnGameLog", "OtherText", "DNewTitle", "DNew", "BtnAll") { $ui[$n] = $win.FindName($n) }
+               "Avatar", "BtnSelfUpdate", "BtnFromFile", "BtnSupport", "BtnSaves", "BtnShots", "BtnGameLog", "OtherText", "DNewTitle", "DNew", "BtnAll") { $ui[$n] = $win.FindName($n) }
 
 $state = @{ game = ""; data = $null; rows = @(); filter = "all"; selected = $null; busy = $false; other = @() }
 function Brush([string]$hex) { return (New-Object System.Windows.Media.BrushConverter).ConvertFromString($hex) }
@@ -744,6 +747,8 @@ function Choose-Game {
 $ui.VersionText.Text = "Mod Manager " + $AppVersion
 $hdr = Join-Path $here "header.png"
 if (Test-Path $hdr) { $ui.HeaderImage.Source = Load-Image $hdr; $ui.HeaderText.Visibility = "Collapsed" }
+$ico = Join-Path $here "icon.png"                      # the Blacksmith's face: window icon and signature
+if (Test-Path $ico) { $face = Load-Image $ico; $win.Icon = $face; $ui.Avatar.Source = $face }
 $ui.SearchBox.Add_TextChanged({ $ui.SearchHint.Visibility = $(if ($ui.SearchBox.Text) { "Collapsed" } else { "Visible" }); Apply-Filter })
 $ui.BtnBrowse.Add_Click({ Choose-Game }); $ui.BtnBrowse2.Add_Click({ Choose-Game })
 $ui.BtnFolder.Add_Click({ if (Test-Game $state.game) { Start-Process explorer.exe $state.game } })
