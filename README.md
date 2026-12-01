@@ -32,7 +32,7 @@ Everything in the forge, in one window.
 
 | | |
 |---|---|
-| **Browse** | Every mod with a picture, a description and its status. Filter by *Installed*, *Updates* or by kind (Weapons, Maps, Enemies, Quality of Life), or search. |
+| **Browse** | Every mod with a picture, a description and its status. Filter by *Installed*, *Updates* or by kind (Weapons, Enemies, Quality of Life), or search. |
 | **Install, update, reinstall** | One button on each mod. It downloads the mod, checks it and installs it, with a progress bar. |
 | **Switch off / Switch on** | Turns a mod off without removing it, and back on again. Handy for finding out which mod is causing trouble. |
 | **Uninstall** | Removes a mod and everything it added. |
@@ -75,7 +75,7 @@ The list is read from this repo every time the app starts, so new mods and updat
   <img src="assets/screenshots/whale-sword.jpg" width="32%" alt="The sword in the whale's spine">
 </p>
 
-### Maps · Enemies · Quality of Life
+### Enemies · Quality of Life
 
 Nothing on these anvils yet. When something is ready it gets its own section here and its own shelf in the Mod Manager.
 
