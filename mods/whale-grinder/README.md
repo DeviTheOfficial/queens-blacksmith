@@ -7,9 +7,7 @@
 A leviathan washed into the Ruins and died there. Something is still stuck in its back.
 
 <p align="center">
-  <a href="../../../../raw/main/downloads/whale-grinder-1.0.0.zip"><img alt="Download Whale Grinder" src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20Whale%20Grinder-ff8a2a?style=for-the-badge"></a>
-  &nbsp;
-  <a href="../../../../raw/main/downloads/QueensBlacksmithModManager.zip"><img alt="Or use the Mod Manager" src="https://img.shields.io/badge/or%20use%20the%20Mod%20Manager-1c1815?style=for-the-badge"></a>
+  <a href="../../../../raw/main/downloads/QueensBlacksmithModManager.zip"><img alt="Get it with the Mod Manager" src="https://img.shields.io/badge/%E2%AC%87%20%20Get%20it%20with%20the%20Mod%20Manager-ff8a2a?style=for-the-badge"></a>
 </p>
 
 ## What you get
@@ -29,15 +27,11 @@ A leviathan washed into the Ruins and died there. Something is still stuck in it
 
 ## Install
 
-**With the Mod Manager:** press *Install* on *Whale Grinder*. [Get the Mod Manager.](../../README.md#️-the-mod-manager)
+1. Get the [Mod Manager](../../README.md#%EF%B8%8F-the-mod-manager) and start it.
+2. Press **Install** on *Whale Grinder*.
+3. Press **Play Queen's Domain**.
 
-**By itself:**
-1. Close Queen's Domain.
-2. Download and unzip [whale-grinder-1.0.0.zip](../../../../raw/main/downloads/whale-grinder-1.0.0.zip).
-3. Double-click `install.bat`.
-4. Start the game through Steam.
-
-To update, do the same with the newer zip. To remove it, double-click `uninstall.bat`.
+The Mod Manager also updates it, switches it off and on, and removes it.
 
 ## Keys
 
@@ -56,6 +50,6 @@ All mod keys are **off** until you press **Ctrl + Shift + F10** (press again to 
 
 - Your save files are not edited. The whale is added to the world while the mod is installed.
 - Before uninstalling, drop the Whale Grinder or back up your save: a save that still holds the weapon may not load correctly without the mod.
-- Needs UE4SS (a script loader). The installer adds it if you don't have it, and leaves yours alone if you do. Made and tested with UE4SS 3.0.1.
+- Needs UE4SS (a script loader). The Mod Manager adds it if you don't have it, and leaves yours alone if you do. Made and tested with UE4SS 3.0.1.
 
 <p align="center"><a href="../../README.md">⬅ Back to the forge</a></p>

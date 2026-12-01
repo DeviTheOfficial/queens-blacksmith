@@ -69,7 +69,7 @@ The list is read from this repo every time the app starts, so new mods and updat
       <h3><a href="mods/whale-grinder/README.md">Whale Grinder</a> &nbsp;<code>v1.0.0</code></h3>
       <b>A giant blade ripped from the spine of a dead whale.</b>
       <p>Three tiers that transform in your hand, its own whale-tail charge gems, and a whale roar when you pull it free. You don't get it from a menu: you find the carcass in the green water of the Ruins and take it.</p>
-      <a href="mods/whale-grinder/README.md">Read more</a> &nbsp;·&nbsp; <a href="../../raw/main/downloads/whale-grinder-1.0.0.zip">Download only this mod</a>
+      <a href="mods/whale-grinder/README.md">Read more</a> &nbsp;·&nbsp; Install it with the <a href="#%EF%B8%8F-the-mod-manager">Mod Manager</a>
     </td>
   </tr>
 </table>
@@ -94,7 +94,7 @@ Nothing on these anvils yet. When something is ready it gets its own section her
 | **Nothing is replaced** | Every mod only adds new files. No game file and no other mod's file is overwritten. |
 | **Plays nice with other mods** | If you already use UE4SS, it is left exactly as it is: your version, your settings, your mod list. Only the mod's own folder is added. |
 | **Clean uninstall** | Uninstall removes only what was installed, and puts the game folder back the way it was. |
-| **Every mod stands alone** | Each mod is also a zip with its own `install.bat` and `uninstall.bat`, if you'd rather not use the Mod Manager. |
+| **One way in** | Everything goes through the Mod Manager, so every mod is installed, updated and removed the same careful way. |
 
 Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. If you don't have it, the Mod Manager adds it for you, and removes it again when the last mod that needed it is gone.
 

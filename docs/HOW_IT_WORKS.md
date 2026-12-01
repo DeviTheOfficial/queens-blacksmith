@@ -6,22 +6,22 @@
 catalog.json                     the list of every mod: name, section, version, download, checksum
 downloads/
   QueensBlacksmithModManager.zip the Mod Manager app
-  <mod>-<version>.zip            one zip per mod, each with its own install.bat / uninstall.bat
+  <mod>-<version>.zip            one package per mod, downloaded and installed by the Mod Manager
 manager/                         the app's source, readable (the zip above is built from it)
 mods/<mod>/README.md             a page per mod
 ```
 
 **The Mod Manager** (`manager/QueensBlacksmith.ps1`) downloads `catalog.json` from this repo when it starts and builds its window from it: one shelf per category, one card per mod, with the picture named in the catalogue. Nothing about the mods is built into the app, so it never needs updating when a mod is added.
 
-**Installing a mod** means: download its zip, check the SHA-256 checksum against the catalogue, unpack it, and run the `install.ps1` inside. Every mod zip carries the same installer script plus a `mod.json` that lists what the mod contains.
+**Installing a mod** means: download its zip, check the SHA-256 checksum against the catalogue, unpack it, and run the `install.ps1` inside. Every mod zip carries the same install script plus a `mod.json` that lists what the mod contains. Players never run it by hand.
 
-**What the installer writes** into the game folder:
+**What installing a mod writes** into the game folder:
 
 | Where | What |
 |---|---|
 | `QueensDomain\Content\Paks\` | the mod's `.pak` (new files only) |
 | `QueensDomain\Binaries\Win64\Mods\<name>\` | the mod's script, if it has one |
-| `QueensDomain\Binaries\Win64\QueensBlacksmith\` | a small record of what is installed and a copy of the uninstaller |
+| `QueensDomain\Binaries\Win64\QueensBlacksmith\` | a small record of what is installed, and what is needed to remove it later |
 | `QueensDomain\Binaries\Win64\` | UE4SS, only if a mod needs it and you don't already have it |
 
 **Rules it follows:**
