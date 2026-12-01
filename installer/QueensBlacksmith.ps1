@@ -136,7 +136,7 @@ $form.MinimumSize = New-Object System.Drawing.Size(700, 560)
 $form.StartPosition = "CenterScreen"
 $form.BackColor = $colBg; $form.ForeColor = $colText; $form.Font = F 9.5
 
-# header: drawn by hand (anvil, sparks, title)
+# header: custom-painted (anvil, sparks, title)
 $header = New-Object System.Windows.Forms.Panel
 $header.Dock = "Top"; $header.Height = 96; $header.BackColor = $colPanel
 $header.Add_Paint({
