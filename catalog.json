@@ -4,9 +4,10 @@
   "game": "Queen's Domain",
   "repo": "DeviTheOfficial/queens-blacksmith",
   "manager": {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "file": "downloads/QueensBlacksmithModManager.zip",
-    "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/QueensBlacksmithModManager.zip"
+    "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/QueensBlacksmithModManager.zip",
+    "sha256": "2e8fdddbbabf5a792621c6016d3fe5980ba810cb6b180ddada3d7369bf25fafb"
   },
   "categories": [
     {
@@ -39,7 +40,10 @@
       "size": 7064819,
       "sha256": "7f3490ed4c03dc963bb8dd67ec4053470d7cccc8056878e9509bf54d8337f2cc",
       "page": "mods/whale-grinder/README.md",
-      "image": "assets/screenshots/tier1.jpg"
+      "image": "assets/screenshots/tier1.jpg",
+      "changes": [
+        "First public release: three tiers, whale-tail charge gems, the whale in the Ruins."
+      ]
     }
   ]
 }

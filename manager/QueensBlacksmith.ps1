@@ -3,9 +3,10 @@
 # The list of mods is not built into this file: it is read from the catalogue in the GitHub repo every time the app
 # starts, so new mods and new sections show up by themselves.
 param([string]$Catalog = "", [string]$GameDir = "", [string]$SelfTest = "", [string[]]$Ids = @(), [string]$Snapshot = "",
-      [string]$SavesDir = "", [string]$BackupDir = "", [string]$Auto = "", [switch]$Test)
+      [string]$SavesDir = "", [string]$BackupDir = "", [string]$Auto = "", [string]$Zip = "", [switch]$Test)
 $ErrorActionPreference = "Stop"
-$AppVersion = "2.0.0"
+$ProgressPreference = "SilentlyContinue"      # the built-in download bar makes web requests many times slower
+$AppVersion = "2.1.0"
 $Repo = "DeviTheOfficial/queens-blacksmith"
 $Branch = "main"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -16,6 +17,9 @@ $exeRel = "QueensDomain\Binaries\Win64\QueensDomain-Win64-Shipping.exe"
 if (-not $SavesDir) { $SavesDir = Join-Path $env:LOCALAPPDATA "QueensDomain\Saved\SaveGames" }
 if (-not $BackupDir) { $BackupDir = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Queens Domain Save Backups" }
 $SettingsFile = Join-Path $env:APPDATA "QueensBlacksmith\settings.json"
+$CacheFile = Join-Path $env:APPDATA "QueensBlacksmith\catalog-cache.json"
+$script:Offline = $false
+$StockMods = @("ActorDumperMod", "BPML_GenericFunctions", "BPModLoaderMod", "CheatManagerEnablerMod", "ConsoleCommandsMod", "ConsoleEnablerMod", "Keybinds", "LineTraceMod", "SplitScreenMod", "jsbLuaProfilerMod", "shared")
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 $script:Pump = { }                       # the window replaces this, so long jobs keep the window alive
 $script:Progress = { param($fraction, $text) }
@@ -44,15 +48,32 @@ function Find-Game {
     return ""
 }
 function Test-Game([string]$g) { return [bool]($g -and (Test-Path (Join-Path $g $exeRel))) }
+function Compare-Ver([string]$a, [string]$b) {             # -1 / 0 / 1; anything that is not a version number counts as oldest
+    $va = $null; $vb = $null
+    $okA = [version]::TryParse($a, [ref]$va); $okB = [version]::TryParse($b, [ref]$vb)
+    if ($okA -and $okB) { return $va.CompareTo($vb) }
+    if ($okA) { return 1 }; if ($okB) { return -1 }
+    return 0
+}
 function Get-StateDir([string]$g) { return (Join-Path $g "QueensDomain\Binaries\Win64\QueensBlacksmith") }
 function Read-Settings { if (Test-Path $SettingsFile) { try { return (Get-Content $SettingsFile -Raw | ConvertFrom-Json) } catch {} }; return [pscustomobject]@{ gameDir = "" } }
 function Save-Settings([string]$g) {
     try { New-Item -ItemType Directory -Force (Split-Path -Parent $SettingsFile) | Out-Null; [pscustomobject]@{ gameDir = $g } | ConvertTo-Json | Set-Content -Path $SettingsFile -Encoding ascii } catch {}
 }
 function Read-Catalog {
-    if ($Online) { $text = (Invoke-WebRequest -Uri $Catalog -UseBasicParsing -Headers @{ "Cache-Control" = "no-cache" }).Content }
-    else { $text = Get-Content -LiteralPath $Catalog -Raw }
-    if ($text -is [byte[]]) { $text = [Text.Encoding]::UTF8.GetString($text) }
+    $script:Offline = $false
+    if ($Online) {
+        try {
+            # the time in the address stops GitHub handing back an old copy of the list
+            $text = (Invoke-WebRequest -Uri ($Catalog + "?t=" + [DateTime]::UtcNow.Ticks) -UseBasicParsing -TimeoutSec 20).Content
+            if ($text -is [byte[]]) { $text = [Text.Encoding]::UTF8.GetString($text) }
+            try { New-Item -ItemType Directory -Force (Split-Path -Parent $CacheFile) | Out-Null; Set-Content -Path $CacheFile -Value $text -Encoding UTF8 } catch {}
+        } catch {
+            if (-not (Test-Path $CacheFile)) { throw }
+            $text = Get-Content -LiteralPath $CacheFile -Raw -Encoding UTF8      # no internet: use the list from last time
+            $script:Offline = $true
+        }
+    } else { $text = Get-Content -LiteralPath $Catalog -Raw -Encoding UTF8 }
     $c = $text | ConvertFrom-Json
     if (-not $c.mods) { throw "The catalogue has no mods in it." }
     return $c
@@ -75,7 +96,8 @@ function Get-Installed([string]$g, [string]$id) {          # the installed versi
 function Get-Status($entry, [string]$g) {
     $i = Get-Installed $g $entry.id
     if (-not $i) { return @{ state = "none"; text = "Not installed" } }
-    if ("$($i.version)" -ne "$($entry.version)" -or ("$($i.build)" -and "$($i.build)" -lt "$($entry.build)")) { return @{ state = "update"; text = "Update available: $($i.version) -> $($entry.version)" } }
+    $cmp = Compare-Ver "$($entry.version)" "$($i.version)"
+    if ($cmp -gt 0 -or ($cmp -eq 0 -and "$($i.build)" -and "$($i.build)" -lt "$($entry.build)")) { return @{ state = "update"; text = "Update available: $($i.version) -> $($entry.version)" } }
     if (($i.PSObject.Properties.Name -contains "enabled") -and ($i.enabled -eq $false)) { return @{ state = "off"; text = "Installed $($i.version) - switched off" } }
     return @{ state = "ok"; text = "Installed $($i.version)" }
 }
@@ -153,6 +175,83 @@ function Invoke-KeptInstaller($entry, [string]$mode, [string]$g, [scriptblock]$s
     finally { if ($pkg -and (Test-Path $pkg.tmp)) { Remove-Item -LiteralPath $pkg.tmp -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue } }
 }
 function Uninstall-Mod($entry, [string]$g, [scriptblock]$say) { return (Invoke-KeptInstaller $entry "uninstall" $g $say) }
+function Install-ModFile([string]$zip, [string]$g, [scriptblock]$say) {      # a Blacksmith mod zip from disk, no internet needed
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ("QueensBlacksmith\file-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
+    try {
+        Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
+        $ps1 = Get-ChildItem $tmp -Recurse -Filter "install.ps1" | Select-Object -First 1
+        if (-not $ps1 -or -not (Test-Path (Join-Path $ps1.DirectoryName "mod.json"))) { & $say "   That zip is not a Queen's Domain Blacksmith mod (no install.ps1 and mod.json in it)."; return $false }
+        $m = Get-Content (Join-Path $ps1.DirectoryName "mod.json") -Raw | ConvertFrom-Json
+        & $say ("== Installing " + $m.name + " " + $m.version + " from a file")
+        return (Invoke-ModScript $ps1.FullName "install" $g $say)
+    } catch { & $say ("   FAILED: " + $_.Exception.Message); return $false }
+    finally { if (Test-Path $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue } }
+}
+function Get-OtherMods([string]$g) {                       # mods in the game folder that the Blacksmith did not put there
+    $found = @()
+    if (-not (Test-Game $g)) { return $found }
+    $ourPaks = @(); $ourLua = @()
+    $st = Get-StateDir $g
+    if (Test-Path $st) {
+        foreach ($f in Get-ChildItem $st -Recurse -Filter "mod.json" -ErrorAction SilentlyContinue) {
+            try { $m = Get-Content $f.FullName -Raw | ConvertFrom-Json; $ourPaks += @($m.paks); $ourLua += @($m.ue4ssMods) } catch {}
+        }
+    }
+    $paks = Join-Path $g "QueensDomain\Content\Paks"
+    if (Test-Path $paks) {
+        foreach ($f in Get-ChildItem $paks -Recurse -File | Where-Object { $_.Name -match '\.pak(\.disabled)?$' }) {
+            $n = $f.Name -replace '\.disabled$', ''
+            if ($n -match '^QueensDomain-' -or $ourPaks -contains $n) { continue }
+            if ($n -eq "zz_QDCustomWeapons_P.pak") { continue }          # the Whale Grinder from an older installer
+            $found += ("pak:  " + $f.FullName.Substring($paks.Length + 1))
+        }
+    }
+    $w = Join-Path $g "QueensDomain\Binaries\Win64"
+    foreach ($mods in (Join-Path $w "Mods"), (Join-Path $w "ue4ss\Mods")) {
+        if (-not (Test-Path $mods)) { continue }
+        $list = Join-Path $mods "mods.txt"
+        $lines = if (Test-Path $list) { @(Get-Content $list) } else { @() }
+        foreach ($d in Get-ChildItem $mods -Directory) {
+            if ($StockMods -contains $d.Name -or $ourLua -contains $d.Name -or $d.Name -eq "WhaleGrinderCycle") { continue }
+            $on = (Test-Path (Join-Path $d.FullName "enabled.txt")) -or [bool]($lines | Where-Object { $_ -match ('^\s*' + [regex]::Escape($d.Name) + '\s*:\s*1') })
+            $found += ("script:  " + $d.Name + $(if ($on) { "" } else { "  (switched off)" }))
+        }
+    }
+    return $found
+}
+function Update-Manager([scriptblock]$say) {              # replaces this app's own files with the newest ones from the repo
+    $c = Read-Catalog
+    if (-not $c.manager) { & $say "The catalogue does not list a Mod Manager download."; return $false }
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ("QueensBlacksmith\self-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
+    New-Item -ItemType Directory -Force $tmp | Out-Null
+    try {
+        $zip = Join-Path $tmp "manager.zip"
+        if ($Online) { Invoke-WebRequest -Uri $c.manager.url -OutFile $zip -UseBasicParsing -TimeoutSec 120 }
+        else { Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $Catalog) $c.manager.file) -Destination $zip }
+        if ($c.manager.sha256 -and (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne "$($c.manager.sha256)".ToUpper()) { throw "The Mod Manager download is damaged (checksum does not match)." }
+        Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $tmp "x") -Force
+        $new = Get-ChildItem (Join-Path $tmp "x") -Recurse -Filter "QueensBlacksmith.ps1" | Select-Object -First 1
+        if (-not $new) { throw "The Mod Manager download has no app in it." }
+        Copy-Item -Path (Join-Path $new.DirectoryName "*") -Destination $here -Recurse -Force
+        & $say ("Mod Manager updated to " + $c.manager.version + ".")
+        return $true
+    } catch { & $say ("Mod Manager update failed: " + $_.Exception.Message); return $false }
+    finally { Remove-Item -LiteralPath $tmp -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue }
+}
+function Get-SupportInfo($catalog, [string]$g) {           # a block of text to paste into a bug report
+    $t = @()
+    $t += ("Queen's Domain Blacksmith Mod Manager " + $AppVersion)
+    $t += ("Windows " + [Environment]::OSVersion.Version + ", PowerShell " + $PSVersionTable.PSVersion)
+    $t += ("Game folder found: " + (Test-Game $g))
+    $t += (Get-LoaderInfo $g)
+    $t += ""
+    $t += "Blacksmith mods:"
+    foreach ($e in @($catalog.mods)) { $t += ("  " + $e.name + " " + $e.version + " - " + (Get-Status $e $g).text) }
+    $o = @(Get-OtherMods $g)
+    $t += ""; $t += ("Other mods found: " + $o.Count)
+    foreach ($x in $o) { $t += ("  " + $x) }
+    return ($t -join "`r`n")
+}
 function Switch-Mod($entry, [bool]$on, [string]$g, [scriptblock]$say) { return (Invoke-KeptInstaller $entry $(if ($on) { "enable" } else { "disable" }) $g $say) }
 function Backup-Saves([scriptblock]$say) {                 # zips the whole save folder; never changes it
     if (-not (Test-Path $SavesDir) -or -not (Get-ChildItem $SavesDir -Recurse -File -ErrorAction SilentlyContinue)) { & $say "No save files found to back up."; return "" }
@@ -167,6 +266,10 @@ function Backup-Saves([scriptblock]$say) {                 # zips the whole save
 if ($SelfTest) {
     $say = { param($t) Write-Host $t }
     if ($SelfTest -eq "backup") { if (Backup-Saves $say) { exit 0 } else { exit 1 } }
+    if ($SelfTest -eq "selfupdate") { if (Update-Manager $say) { exit 0 } else { exit 1 } }
+    if ($SelfTest -eq "installzip") { if (Install-ModFile $Zip $GameDir $say) { exit 0 } else { exit 1 } }
+    if ($SelfTest -eq "othermods") { foreach ($x in @(Get-OtherMods $GameDir)) { Write-Host $x }; exit 0 }
+    if ($SelfTest -eq "compare") { Write-Host ((Compare-Ver "1.10.0" "1.9.0"), (Compare-Ver "1.0.0" "pre-1.0"), (Compare-Ver "1.0.0" "1.0.0"), (Compare-Ver "0.9" "1.0")); exit 0 }
     $c = Read-Catalog
     $ok = $true
     foreach ($e in @($c.mods | Where-Object { $Ids.Count -eq 0 -or $Ids -contains $_.id })) {
@@ -178,6 +281,7 @@ if ($SelfTest) {
         elseif ($SelfTest -eq "update-all") { if ((Get-Status $e $GameDir).state -eq "update") { $ok = (Install-Mod $e $GameDir $say) -and $ok } }
     }
     if ($SelfTest -eq "loader") { Write-Host (Get-LoaderInfo $GameDir) }
+    if ($SelfTest -eq "support") { Write-Host (Get-SupportInfo $c $GameDir) }
     if ($ok) { exit 0 } else { exit 1 }
 }
 
@@ -187,7 +291,7 @@ Add-Type -AssemblyName System.Windows.Forms            # only for the folder pic
 
 $xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Queen's Domain Blacksmith - Mod Manager" Width="1180" Height="800" MinWidth="980" MinHeight="620"
+        Title="Queen's Domain Blacksmith - Mod Manager" Width="1180" Height="840" MinWidth="980" MinHeight="640"
         WindowStartupLocation="CenterScreen" Background="#081615" Foreground="#E9E2D0" FontFamily="Segoe UI" FontSize="13"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
   <Window.Resources>
@@ -235,7 +339,7 @@ $xaml = @'
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="13,8,12,8">
+            <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="13,6,12,6">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -256,6 +360,7 @@ $xaml = @'
         <Image x:Name="HeaderImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <TextBlock x:Name="HeaderText" Text="QUEEN'S DOMAIN BLACKSMITH" FontFamily="Georgia" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Gold}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <TextBlock x:Name="VersionText" Foreground="#7FA39C" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,12,6"/>
+        <Button x:Name="BtnSelfUpdate" Style="{StaticResource BtnGold}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,12,0" Padding="12,5" Visibility="Collapsed"/>
       </Grid>
     </Border>
 
@@ -266,9 +371,18 @@ $xaml = @'
       <Border Grid.Column="0" Background="{StaticResource Panel}" BorderBrush="#1D403D" BorderThickness="0,0,1,0">
         <DockPanel LastChildFill="True">
           <StackPanel DockPanel.Dock="Bottom" Margin="12,8,12,12">
-            <Button x:Name="BtnBackup" Style="{StaticResource BtnQuiet}" Content="Back up my saves" Margin="0,3"/>
-            <Button x:Name="BtnFolder" Style="{StaticResource BtnQuiet}" Content="Open game folder" Margin="0,3"/>
-            <Button x:Name="BtnBrowse" Style="{StaticResource BtnQuiet}" Content="Change game folder..." Margin="0,3"/>
+            <TextBlock Text="TOOLS" Foreground="{StaticResource GoldDim}" FontSize="11" FontWeight="Bold" Margin="4,0,0,4"/>
+            <Button x:Name="BtnBackup" Style="{StaticResource BtnQuiet}" Content="Back up my saves" Margin="0,2"/>
+            <Button x:Name="BtnFromFile" Style="{StaticResource BtnQuiet}" Content="Install a mod from a file..." Margin="0,2"/>
+            <Button x:Name="BtnSupport" Style="{StaticResource BtnQuiet}" Content="Copy info for a bug report" Margin="0,2"/>
+            <TextBlock Text="OPEN" Foreground="{StaticResource GoldDim}" FontSize="11" FontWeight="Bold" Margin="4,8,0,2"/>
+            <UniformGrid Columns="2">
+              <Button x:Name="BtnFolder" Style="{StaticResource BtnQuiet}" Content="Game" Margin="0,2,2,2" Padding="4,4"/>
+              <Button x:Name="BtnSaves" Style="{StaticResource BtnQuiet}" Content="Saves" Margin="2,2,0,2" Padding="4,4"/>
+              <Button x:Name="BtnShots" Style="{StaticResource BtnQuiet}" Content="Screenshots" Margin="0,2,2,2" Padding="4,4"/>
+              <Button x:Name="BtnGameLog" Style="{StaticResource BtnQuiet}" Content="Game log" Margin="2,2,0,2" Padding="4,4"/>
+            </UniformGrid>
+            <Button x:Name="BtnBrowse" Style="{StaticResource BtnQuiet}" Content="Change game folder..." Margin="0,8,0,2"/>
             <TextBlock x:Name="GameText" Foreground="{StaticResource Dim}" FontSize="11" TextWrapping="Wrap" Margin="2,8,0,0"/>
             <TextBlock x:Name="LoaderText" Foreground="{StaticResource Dim}" FontSize="11" TextWrapping="Wrap" Margin="2,6,0,0"/>
           </StackPanel>
@@ -304,6 +418,7 @@ $xaml = @'
         <ScrollViewer VerticalScrollBarVisibility="Auto">
           <StackPanel>
             <StackPanel x:Name="Cards"/>
+            <TextBlock x:Name="OtherText" Foreground="#C9D6D1" Margin="4,6,10,0" TextWrapping="Wrap" LineHeight="20" FontFamily="Consolas" FontSize="12.5" Visibility="Collapsed"/>
             <TextBlock x:Name="EmptyText" Foreground="{StaticResource Dim}" Margin="4,30,0,0" FontSize="14" TextWrapping="Wrap" Visibility="Collapsed"/>
           </StackPanel>
         </ScrollViewer>
@@ -321,6 +436,8 @@ $xaml = @'
             <TextBlock x:Name="DStatus" FontWeight="SemiBold" Margin="0,8,0,0" TextWrapping="Wrap"/>
             <TextBlock x:Name="DTag" Foreground="{StaticResource Gold}" FontStyle="Italic" Margin="0,10,0,0" TextWrapping="Wrap"/>
             <TextBlock x:Name="DDesc" Foreground="#C9D6D1" Margin="0,8,0,0" TextWrapping="Wrap" LineHeight="19"/>
+            <TextBlock x:Name="DNewTitle" Text="WHAT'S NEW" Foreground="{StaticResource GoldDim}" FontSize="11" FontWeight="Bold" Margin="0,14,0,2"/>
+            <TextBlock x:Name="DNew" Foreground="#C9D6D1" TextWrapping="Wrap" LineHeight="19"/>
             <WrapPanel Margin="0,14,0,0">
               <Button x:Name="DMain" Style="{StaticResource BtnGold}" Margin="0,0,8,6"/>
               <Button x:Name="DToggle" Style="{StaticResource Btn}" Margin="0,0,8,6"/>
@@ -340,6 +457,7 @@ $xaml = @'
           <StackPanel Orientation="Horizontal">
             <Button x:Name="BtnSelected" Style="{StaticResource BtnGold}" Content="Install / update ticked" Margin="0,0,8,0"/>
             <Button x:Name="BtnUpdateAll" Style="{StaticResource Btn}" Content="Update all" Margin="0,0,8,0"/>
+            <Button x:Name="BtnAll" Style="{StaticResource BtnQuiet}" Content="Switch all off" Margin="0,0,8,0" ToolTip="Switch every Blacksmith mod off (to play without them) or back on. Nothing is uninstalled."/>
             <Button x:Name="BtnRefresh" Style="{StaticResource BtnQuiet}" Content="Refresh" Margin="0,0,8,0"/>
             <Button x:Name="BtnLog" Style="{StaticResource BtnQuiet}" Content="Show log"/>
           </StackPanel>
@@ -384,13 +502,18 @@ $cardXaml = @'
 </Border>
 '@
 
+trap {
+    try { [System.Windows.MessageBox]::Show("The Mod Manager hit a problem and has to close:`n`n" + $_.Exception.Message + "`n`n" + $_.InvocationInfo.PositionMessage, "Queen's Domain Blacksmith", "OK", "Error") | Out-Null } catch {}
+    exit 1
+}
 $win = [Windows.Markup.XamlReader]::Parse($xaml)
 $ui = @{}
 foreach ($n in "HeaderImage", "HeaderText", "VersionText", "BtnBackup", "BtnFolder", "BtnBrowse", "BtnBrowse2", "GameText", "LoaderText", "NavLibrary", "NavCategories",
                "ListTitle", "SearchHint", "SearchBox", "NoGame", "Cards", "EmptyText", "Details", "DImage", "DName", "DMeta", "DStatus", "DTag", "DDesc", "DMain", "DToggle",
-               "DRemove", "DPage", "BtnSelected", "BtnUpdateAll", "BtnRefresh", "BtnLog", "StatusText", "Bar", "BtnPlay", "LogBox") { $ui[$n] = $win.FindName($n) }
+               "DRemove", "DPage", "BtnSelected", "BtnUpdateAll", "BtnRefresh", "BtnLog", "StatusText", "Bar", "BtnPlay", "LogBox",
+               "BtnSelfUpdate", "BtnFromFile", "BtnSupport", "BtnSaves", "BtnShots", "BtnGameLog", "OtherText", "DNewTitle", "DNew", "BtnAll") { $ui[$n] = $win.FindName($n) }
 
-$state = @{ game = ""; data = $null; rows = @(); filter = "all"; selected = $null; busy = $false }
+$state = @{ game = ""; data = $null; rows = @(); filter = "all"; selected = $null; busy = $false; other = @() }
 function Brush([string]$hex) { return (New-Object System.Windows.Media.BrushConverter).ConvertFromString($hex) }
 function Load-Image([string]$src) {
     if (-not $src) { return $null }
@@ -471,6 +594,9 @@ function Show-Details($r) {
     $p = Get-Pill $r.state $r.statusText
     $ui.DStatus.Text = $p.text; $ui.DStatus.Foreground = Brush $p.fore
     $ui.DTag.Text = $e.tagline; $ui.DDesc.Text = $e.description
+    $news = @($e.changes | Where-Object { $_ })
+    $ui.DNew.Text = ($news | ForEach-Object { [string][char]0x2022 + " " + $_ }) -join "`n"
+    $ui.DNewTitle.Visibility = $(if ($news.Count) { "Visible" } else { "Collapsed" }); $ui.DNew.Visibility = $ui.DNewTitle.Visibility
     $a = Get-Actions $r.state
     $ui.DMain.Content = $a.main
     $ui.DToggle.Content = $a.toggle; $ui.DToggle.Visibility = $(if ($a.toggle) { "Visible" } else { "Collapsed" })
@@ -491,6 +617,16 @@ function Refresh-Rows {                            # re-read what is installed a
 function Apply-Filter {
     $q = $ui.SearchBox.Text.Trim().ToLower()
     $shown = 0
+    $isOther = $state.filter -eq "other"
+    $ui.OtherText.Visibility = $(if ($isOther) { "Visible" } else { "Collapsed" })
+    if ($isOther) {
+        foreach ($r in $state.rows) { $r.root.Visibility = "Collapsed" }
+        $ui.EmptyText.Visibility = "Collapsed"
+        $ui.OtherText.Text = if ($state.other.Count) {
+            "These mods are in your game folder but were not installed by the Blacksmith. They are shown so you know what else is loaded; the Mod Manager never changes them.`n`n" + ($state.other -join "`n")
+        } else { "No other mods found in your game folder." }
+        return
+    }
     foreach ($r in $state.rows) {
         $e = $r.entry
         $in = switch ($state.filter) {
@@ -529,6 +665,7 @@ function Build-Nav {
     New-Nav "all" "All mods" $rows.Count $ui.NavLibrary
     New-Nav "installed" "Installed" @($rows | Where-Object { $_.state -ne "none" }).Count $ui.NavLibrary
     New-Nav "updates" "Updates" @($rows | Where-Object { $_.state -eq "update" }).Count $ui.NavLibrary
+    New-Nav "other" "Other mods found" $state.other.Count $ui.NavLibrary
     foreach ($cat in @($state.data.categories)) { New-Nav $cat.id $cat.title @($rows | Where-Object { $_.entry.category -eq $cat.id }).Count $ui.NavCategories }
 }
 function Refresh-All {
@@ -537,11 +674,15 @@ function Refresh-All {
     $ui.GameText.Text = $(if ($valid) { "Game: " + $state.game } else { "Game folder not set." })
     $ui.LoaderText.Text = Get-LoaderInfo $state.game
     Refresh-Rows
+    $state.other = @(Get-OtherMods $state.game)
     if ($state.data) { Build-Nav }
     Apply-Filter
     $n = @($state.rows | Where-Object { $_.state -eq "update" }).Count
     $ui.BtnUpdateAll.Content = $(if ($n -gt 0) { "Update all ($n)" } else { "Update all" })
     $ui.BtnUpdateAll.IsEnabled = ($n -gt 0)
+    $onRows = @($state.rows | Where-Object { $_.state -eq "ok" -or $_.state -eq "update" }); $offRows = @($state.rows | Where-Object { $_.state -eq "off" })
+    $ui.BtnAll.Content = $(if ($onRows.Count -eq 0 -and $offRows.Count -gt 0) { "Switch all on" } else { "Switch all off" })
+    $ui.BtnAll.IsEnabled = (($onRows.Count + $offRows.Count) -gt 0)
     Show-Details $state.selected
 }
 function Build-Cards {
@@ -576,10 +717,12 @@ function Load-Catalog {
         $state.selected = @($state.rows | Where-Object { $_.entry.id -eq $keep })[0]
         if (-not $state.selected -and $state.rows.Count -gt 0) { $state.selected = $state.rows[0] }
         Refresh-All
-        Set-Status ("{0} mod(s) in the forge." -f $state.rows.Count)
+        Set-Status $(if ($script:Offline) { "No internet: showing the mod list from last time. Installed mods can still be switched on, off or removed." } else { "{0} mod(s) in the forge." -f $state.rows.Count })
         Say ("Catalogue loaded: " + $state.rows.Count + " mod(s).")
-        if ($state.data.manager -and "$($state.data.manager.version)" -ne $AppVersion) {
-            Set-Status ("A newer Mod Manager is out (" + $state.data.manager.version + "). Get it from github.com/" + $Repo)
+        $newer = $state.data.manager -and (Compare-Ver "$($state.data.manager.version)" $AppVersion) -gt 0
+        $ui.BtnSelfUpdate.Visibility = $(if ($newer) { "Visible" } else { "Collapsed" })
+        if ($newer) {
+            $ui.BtnSelfUpdate.Content = "Update Mod Manager to " + $state.data.manager.version
             Say ("A newer Mod Manager is out (" + $state.data.manager.version + ", you have " + $AppVersion + ").")
         }
     } catch {
@@ -610,6 +753,45 @@ $ui.BtnBackup.Add_Click({
     catch { Say ("Backup failed: " + $_.Exception.Message); Set-Status "Backup failed. Press Show log to see why." }
 })
 $ui.BtnRefresh.Add_Click({ Load-Catalog })
+$win.Add_KeyDown({ param($s, $e) if ($e.Key -eq "F5" -and -not $state.busy) { Load-Catalog } })
+$ui.BtnSaves.Add_Click({ if (Test-Path $SavesDir) { Start-Process explorer.exe $SavesDir } else { Set-Status "No save folder yet. Play the game once first." } })
+$ui.BtnShots.Add_Click({
+    $d = Join-Path $env:LOCALAPPDATA "QueensDomain\Saved\Screenshots\WindowsNoEditor"
+    if (Test-Path $d) { Start-Process explorer.exe $d } else { Set-Status "No screenshots folder yet." }
+})
+$ui.BtnGameLog.Add_Click({
+    $logs = @((Join-Path $state.game "QueensDomain\Binaries\Win64\UE4SS.log"), (Join-Path $state.game "QueensDomain\Binaries\Win64\ue4ss\UE4SS.log")) | Where-Object { Test-Path $_ }
+    if ($logs) { Start-Process notepad.exe ('"' + @($logs)[0] + '"') } else { Set-Status "No game log yet. It is written when the game runs with a script mod." }
+})
+$ui.BtnSupport.Add_Click({
+    if (-not $state.data) { Set-Status "The mod list has not loaded yet."; return }
+    try { [System.Windows.Clipboard]::SetText((Get-SupportInfo $state.data $state.game)); Set-Status "Copied. Paste it into your bug report." } catch { Set-Status "Could not reach the clipboard." }
+})
+$ui.BtnFromFile.Add_Click({
+    if ($state.busy) { return }
+    if (-not (Test-Game $state.game)) { Set-Status "Choose the Queen's Domain game folder first."; return }
+    $d = New-Object Microsoft.Win32.OpenFileDialog
+    $d.Filter = "Blacksmith mod zip (*.zip)|*.zip"; $d.Title = "Pick a Queen's Domain Blacksmith mod zip"
+    if (-not $d.ShowDialog($win)) { return }
+    if ([System.Windows.MessageBox]::Show($win, "Install this file?`n`n" + $d.FileName + "`n`nOnly install mod zips you got from the Blacksmith's own GitHub page. A mod zip runs an installer on your PC.", "Install from a file", "OKCancel", "Warning") -ne "OK") { return }
+    if (-not $Test -and (Get-Process "QueensDomain*" -ErrorAction SilentlyContinue)) { Set-Status "Queen's Domain is running. Close the game first."; return }
+    $state.busy = $true; $win.Cursor = [System.Windows.Input.Cursors]::Wait
+    try { $ok = Install-ModFile $d.FileName $state.game ${function:Say} } finally { $state.busy = $false; $win.Cursor = $null }
+    Refresh-All
+    if ($ok) { Set-Status "Installed from the file." } else { Set-Status "Not installed. The log below says why."; $ui.LogBox.Visibility = "Visible"; $ui.BtnLog.Content = "Hide log" }
+})
+$ui.BtnAll.Add_Click({
+    $onRows = @($state.rows | Where-Object { $_.state -eq "ok" -or $_.state -eq "update" })
+    if ($onRows.Count -gt 0) { Run-Job $onRows "disable" } else { Run-Job @($state.rows | Where-Object { $_.state -eq "off" }) "enable" }
+})
+$ui.BtnSelfUpdate.Add_Click({
+    if ($state.busy) { return }
+    Set-Status "Updating the Mod Manager..."; & $script:Pump
+    if (Update-Manager ${function:Say}) {
+        Start-Process powershell.exe -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + (Join-Path $here "QueensBlacksmith.ps1") + '"') -WindowStyle Hidden
+        $win.Close()
+    } else { Set-Status "The Mod Manager could not update itself. The log below says why."; $ui.LogBox.Visibility = "Visible"; $ui.BtnLog.Content = "Hide log" }
+})
 $ui.BtnLog.Add_Click({
     $show = $ui.LogBox.Visibility -ne "Visible"
     $ui.LogBox.Visibility = $(if ($show) { "Visible" } else { "Collapsed" }); $ui.BtnLog.Content = $(if ($show) { "Hide log" } else { "Show log" })
@@ -628,7 +810,7 @@ $ui.BtnPlay.Add_Click({
     else { Set-Status "Starting Queen's Domain through Steam..."; Start-Process "steam://rungameid/1799840" }
 })
 
-$state.game = if ($GameDir) { $GameDir } else { $s = (Read-Settings).gameDir; if (Test-Game $s) { $s } else { Find-Game } }
+$state.game = if ($GameDir) { $GameDir.TrimEnd("\") } else { $s = (Read-Settings).gameDir; if (Test-Game $s) { $s } else { Find-Game } }
 if (-not $GameDir -and (Test-Game $state.game)) { Save-Settings $state.game }
 $win.Add_ContentRendered({
     Load-Catalog

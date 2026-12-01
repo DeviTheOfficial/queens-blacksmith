@@ -32,12 +32,17 @@ Everything in the forge, in one window.
 
 | | |
 |---|---|
-| **Browse** | Every mod with a picture, a description and its status. Filter by *Installed*, *Updates* or by kind (Weapons, Enemies, Quality of Life), or search. |
+| **Browse** | Every mod with a picture, a description, what's new and its status. Filter by *Installed*, *Updates* or by kind (Weapons, Enemies, Quality of Life), or search. |
 | **Install, update, reinstall** | One button on each mod. It downloads the mod, checks it and installs it, with a progress bar. |
 | **Switch off / Switch on** | Turns a mod off without removing it, and back on again. Handy for finding out which mod is causing trouble. |
 | **Uninstall** | Removes a mod and everything it added. |
 | **Update all** | Updates every installed mod that has a newer version here. Tick several mods to install them in one go. |
 | **Back up my saves** | Zips your save folder into *Documents\Queens Domain Save Backups* before you try something new. It never changes your saves. |
+| **Switch all off** | Every Blacksmith mod off in one click, to play without them, and back on afterwards. Nothing is uninstalled. |
+| **Other mods found** | Shows mods in your game folder that the Blacksmith did not install, so you know what else is loaded. It never changes them. |
+| **Works offline** | No internet? It shows the list from last time, and installed mods can still be switched or removed. You can also install a mod zip from a file. |
+| **Updates itself** | When a newer Mod Manager is out, one button updates it. |
+| **Help with bug reports** | One button copies your versions and mod list to paste into a report; another opens the game's log. |
 | **Play Queen's Domain** | Starts the game through Steam. |
 
 **Get started**
@@ -47,7 +52,7 @@ Everything in the forge, in one window.
 3. Double-click **`Queens Blacksmith Mod Manager.bat`**. It finds your game through Steam.
 4. Press **Install** on the mods you want, then **Play Queen's Domain**.
 
-The list is read from this repo every time the app starts, so new mods and updates show up by themselves, each with its status: *Not installed*, *Installed*, *Switched off* or *Update available*. The Mod Manager remembers where your game is, and tells you when a newer Mod Manager is out.
+The list is read from this repo every time the app starts, so new mods and updates show up by themselves, each with its status: *Not installed*, *Installed*, *Switched off* or *Update available*. The Mod Manager remembers where your game is.
 
 > Windows may show a blue "Windows protected your PC" box the first time, because the Mod Manager is a script and not a signed program. Choose **More info**, then **Run anyway**. Everything it runs is in this repo for you to read: [`manager/`](manager).
 
