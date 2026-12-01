@@ -1,0 +1,9 @@
+# scripts ship exactly as written (Windows line endings); archives and images are binary
+*.ps1 -text
+*.bat -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf

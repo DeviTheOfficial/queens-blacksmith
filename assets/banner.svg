@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Queen's Blacksmith - hand-forged mods for Queen's Domain">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d130c"/>
+      <stop offset="0.55" stop-color="#120f0d"/>
+      <stop offset="1" stop-color="#0b0a09"/>
+    </linearGradient>
+    <radialGradient id="forge" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8a2a" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#c2410c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c2410c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9bcc4"/>
+      <stop offset="0.5" stop-color="#7d8089"/>
+      <stop offset="1" stop-color="#3f4148"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a3"/>
+      <stop offset="0.5" stop-color="#f2c66d"/>
+      <stop offset="1" stop-color="#b9822b"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff1c2"/>
+      <stop offset="0.5" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#e2571c"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4a25"/>
+      <stop offset="1" stop-color="#4a2a12"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8a2a"/>
+      <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <ellipse cx="250" cy="235" rx="330" ry="250" fill="url(#forge)"/>
+  <rect x="0" y="392" width="1280" height="8" fill="#ff8a2a"/>
+
+  <!-- anvil -->
+  <g transform="translate(96 150)">
+    <path d="M40 60 H250 V96 L196 108 L184 150 L226 178 V200 H74 V178 L116 150 L104 108 L40 96 L-12 70 Z" fill="url(#steel)"/>
+    <rect x="40" y="90" width="210" height="8" fill="#2c2d33" opacity="0.6"/>
+    <rect x="46" y="62" width="198" height="4" fill="#e8eaef" opacity="0.55"/>
+    <!-- the blade being forged, glowing on the anvil -->
+    <path d="M60 52 L300 40 L332 47 L300 56 L60 60 Z" fill="url(#hot)"/>
+    <rect x="20" y="49" width="44" height="12" rx="3" fill="url(#wood)"/>
+  </g>
+
+  <!-- crown above the anvil -->
+  <g transform="translate(186 44)">
+    <path d="M0 96 L-8 20 L32 58 L64 0 L96 58 L136 20 L128 96 Z" fill="url(#gold)"/>
+    <rect x="-2" y="96" width="132" height="16" rx="3" fill="url(#gold)"/>
+    <circle cx="64" cy="104" r="5" fill="#6fc3ff"/>
+    <circle cx="30" cy="104" r="4" fill="#ff5a4d"/>
+    <circle cx="98" cy="104" r="4" fill="#ff5a4d"/>
+    <circle cx="-8" cy="18" r="6" fill="#ffe6a3"/>
+    <circle cx="64" cy="-2" r="7" fill="#ffe6a3"/>
+    <circle cx="136" cy="18" r="6" fill="#ffe6a3"/>
+  </g>
+
+  <!-- hammer, mid-swing -->
+  <g transform="translate(392 96) rotate(32)">
+    <rect x="-9" y="20" width="18" height="150" rx="6" fill="url(#wood)"/>
+    <rect x="-46" y="-22" width="92" height="50" rx="7" fill="url(#steel)"/>
+    <rect x="-46" y="-22" width="92" height="7" rx="3" fill="#e8eaef" opacity="0.5"/>
+  </g>
+
+  <!-- sparks -->
+  <g fill="#ffb347">
+    <circle cx="372" cy="186" r="5"/><circle cx="408" cy="160" r="3.5"/><circle cx="430" cy="206" r="3"/>
+    <circle cx="456" cy="172" r="2.5"/><circle cx="396" cy="226" r="2.5"/><circle cx="470" cy="226" r="2"/>
+    <circle cx="352" cy="150" r="2.5"/><circle cx="90" cy="176" r="3"/><circle cx="62" cy="146" r="2"/>
+    <circle cx="120" cy="128" r="2.5"/><circle cx="488" cy="140" r="2"/>
+  </g>
+  <g fill="#fff1c2">
+    <circle cx="388" cy="200" r="2.5"/><circle cx="420" cy="184" r="2"/><circle cx="444" cy="150" r="1.8"/>
+  </g>
+
+  <!-- words -->
+  <text x="540" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="10" fill="#a39685">THE</text>
+  <text x="536" y="226" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold" fill="url(#gold)">QUEEN'S</text>
+  <text x="536" y="308" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold" fill="#efe6da">BLACKSMITH</text>
+  <rect x="540" y="326" width="560" height="3" fill="url(#rule)"/>
+  <text x="540" y="360" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#ff8a2a">Hand-forged mods for Queen's Domain</text>
+</svg>
