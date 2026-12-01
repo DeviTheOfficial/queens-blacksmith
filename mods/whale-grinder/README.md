@@ -29,7 +29,7 @@ A leviathan washed into the Ruins and died there. Something is still stuck in it
 
 ## Install
 
-**With the Mod Manager:** tick *Whale Grinder* and press *Install / update*. [Get the Mod Manager.](../../README.md#️-the-mod-manager)
+**With the Mod Manager:** press *Install* on *Whale Grinder*. [Get the Mod Manager.](../../README.md#️-the-mod-manager)
 
 **By itself:**
 1. Close Queen's Domain.
