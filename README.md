@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="The Queen's Blacksmith - hand-forged mods for Queen's Domain" width="100%">
+  <img src="assets/banner.png" alt="Queen's Domain Blacksmith - mods for Queen's Domain" width="100%">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 <h3 align="center">New weapons for Queen's Domain, forged one at a time.</h3>
 
 <p align="center">
-  Every mod here is made by hand, tested in game, and comes with an installer that<br>
+  Every mod here is tested in game and comes with an installer that<br>
   installs, updates and removes it cleanly, next to whatever other mods you run.
 </p>
 
@@ -102,7 +102,7 @@ Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. I
 
 ## 📜 Small print
 
-- **Unofficial fan mods.** Not made, endorsed or supported by the developers of Queen's Domain. Queen's Domain and its artwork belong to their owners.
+- **Unofficial fan mods.** Not made, endorsed or supported by the developers of Queen's Domain. Queen's Domain, its name and its logo belong to their owners and are used here only to show which game these mods are for.
 - A game update can break a mod. If the game stops starting, uninstall the mods and wait for an update here.
 - Use at your own risk, and keep a backup of saves you care about.
 - UE4SS is by the [UE4SS-RE team](https://github.com/UE4SS-RE/RE-UE4SS), MIT licence.

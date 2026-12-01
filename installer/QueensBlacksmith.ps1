@@ -163,7 +163,7 @@ $header.Add_Paint({
     $t1 = F 22 "Bold" "Georgia"; $t2 = F 10
     $b1 = New-Object System.Drawing.SolidBrush $colGold; $b2 = New-Object System.Drawing.SolidBrush $colDim
     $g.DrawString("QUEEN'S BLACKSMITH", $t1, $b1, 126, 20)
-    $g.DrawString("Hand-forged mods for Queen's Domain", $t2, $b2, 130, 58)
+    $g.DrawString("Mods for Queen's Domain", $t2, $b2, 130, 58)
     $pen = New-Object System.Drawing.Pen($colEmber, 2); $g.DrawLine($pen, 0, $r.Height - 1, $r.Width, $r.Height - 1)
     foreach ($d in $steel, $dark, $gold, $sp, $t1, $t2, $b1, $b2, $pen) { $d.Dispose() }
 })
