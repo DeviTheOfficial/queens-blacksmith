@@ -32,18 +32,16 @@ Everything in the forge, in one window.
 
 | | |
 |---|---|
-| **Browse** | Every mod with a picture, a description, what's new and its status. Filter by *Installed*, *Updates* or by kind (Weapons, Enemies, Quality of Life), or search. |
-| **Install, update, reinstall** | One button on each mod. It downloads the mod, checks it and installs it, with a progress bar. |
-| **Switch off / Switch on** | Turns a mod off without removing it, and back on again. Handy for finding out which mod is causing trouble. |
-| **Uninstall** | Removes a mod and everything it added. |
-| **Update all** | Updates every installed mod that has a newer version here. Tick several mods to install them in one go. |
-| **Back up my saves** | Zips your save folder into *Documents\Queens Domain Save Backups* before you try something new. It never changes your saves. |
-| **Switch all off** | Every Blacksmith mod off in one click, to play without them, and back on afterwards. Nothing is uninstalled. |
+| **Browse** | Every mod with pictures, a description, how to get it in game, its keys, what's new and its status. Filter by *Installed*, *Updates* or by kind, or search. |
+| **Install and update** | One button on each mod. It downloads the mod, checks it and installs it, then tells you where to find it in game. |
+| **On / off switch** | Every installed mod has a switch. Off means the game runs without it; nothing is removed. One button switches all of them. |
+| **Repair and uninstall** | Reinstall a mod if something seems broken, or remove it and everything it added. |
+| **Your saves are safe** | Before a mod is installed, updated or removed, your saves are backed up by themselves into *Documents\Queens Domain Save Backups* (the newest 10 are kept). You can also back up any time. |
 | **Other mods found** | Shows mods in your game folder that the Blacksmith did not install, so you know what else is loaded. It never changes them. |
-| **Works offline** | No internet? It shows the list from last time, and installed mods can still be switched or removed. You can also install a mod zip from a file. |
+| **Works offline** | No internet? It shows the list from last time, pictures included, and installed mods can still be switched or removed. You can also install a mod zip from a file. |
 | **Updates itself** | When a newer Mod Manager is out, one button updates it. |
-| **Help with bug reports** | One button copies your versions and mod list to paste into a report; another opens the game's log. |
-| **Play Queen's Domain** | Starts the game through Steam. |
+| **Help with bug reports** | One button copies your versions, mod list and recent log to paste into a report. |
+| **Play Queen's Domain** | Starts the game through Steam, and knows when it is running. |
 
 **Get started**
 

@@ -36,7 +36,7 @@ mods/<mod>/README.md             a page per mod
 
 Everything is driven by one list in `tools/forge.py` (kept with the mod sources, not in this repo).
 
-1. Add an entry to `MODS`: an `id`, a `name`, a `category`, a `version`, a tagline and description, the `.pak` file names, and the UE4SS script folders (if any), an `image` (a screenshot in `assets/screenshots/`) for its card, and `changes` (a short list shown as *What's new*).
+1. Add an entry to `MODS`: an `id`, a `name`, a `category`, a `version`, a tagline and description, the `.pak` file names, and the UE4SS script folders (if any), an `image` (a screenshot in `assets/screenshots/`) for its card, a `gallery` of screenshots, a `guide` (how to get it in game), its `keys`, and `changes` (a short list shown as *What's new*).
 2. New kind of mod? Add a line to `CATEGORIES`. A section only appears once it has a mod in it.
 3. Run `python tools\forge.py`. It builds `downloads/<id>-<version>.zip`, refreshes `catalog.json` (with the new checksum) and rebuilds the Mod Manager zip.
 4. Add `mods/<id>/README.md` and a row in the main `README.md`.

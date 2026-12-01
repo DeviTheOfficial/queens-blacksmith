@@ -4,10 +4,10 @@
   "game": "Queen's Domain",
   "repo": "DeviTheOfficial/queens-blacksmith",
   "manager": {
-    "version": "2.2.0",
+    "version": "3.0.0",
     "file": "downloads/QueensBlacksmithModManager.zip",
     "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/QueensBlacksmithModManager.zip",
-    "sha256": "a4dd914ce51f065605badcaffeb8ecb11125ff04a853caa9bb4b754978f32217"
+    "sha256": "ed6e630268d23c3ccd4fccf88ad55ec5e3d071de2879a487bad7f283a7074c88"
   },
   "categories": [
     {
@@ -41,6 +41,46 @@
       "sha256": "48752dcfb3ed71677015b65b9aed2b65ad0818886005d433ca8cb178c5f12be9",
       "page": "mods/whale-grinder/README.md",
       "image": "assets/screenshots/tier1.jpg",
+      "thumb": "assets/thumbs/whale-grinder.jpg",
+      "gallery": [
+        "assets/screenshots/tier1.jpg",
+        "assets/screenshots/gems.jpg",
+        "assets/screenshots/transform.jpg",
+        "assets/screenshots/tier2.jpg",
+        "assets/screenshots/tier3.jpg",
+        "assets/screenshots/whale-sword.jpg"
+      ],
+      "guide": [
+        "Go to the Ruins. A dead whale lies in the shallow green water.",
+        "Interact once to rip the sword out of its spine, then again to put it away.",
+        "Its whale-tail charge gems show on your HUD while you hold it."
+      ],
+      "keys": [
+        {
+          "key": "Ctrl + Shift + F10",
+          "does": "Switch the mod's keys on or off. They start off."
+        },
+        {
+          "key": "F6",
+          "does": "Transform to the next tier"
+        },
+        {
+          "key": "Z",
+          "does": "Fill the next charge gem"
+        },
+        {
+          "key": "F7 / F8",
+          "does": "Move the whale to you / put the sword back in it"
+        },
+        {
+          "key": "F9",
+          "does": "Test mode: no damage, enemies ignore you"
+        },
+        {
+          "key": "F11",
+          "does": "Photo tour"
+        }
+      ],
       "changes": [
         "First public release: three tiers, whale-tail charge gems, the whale in the Ruins."
       ]
