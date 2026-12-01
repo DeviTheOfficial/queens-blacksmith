@@ -3,6 +3,11 @@
   "name": "Queen's Blacksmith",
   "game": "Queen's Domain",
   "repo": "DeviTheOfficial/queens-blacksmith",
+  "manager": {
+    "version": "1.0.0",
+    "file": "downloads/QueensBlacksmithModManager.zip",
+    "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/QueensBlacksmithModManager.zip"
+  },
   "categories": [
     {
       "id": "weapons",
@@ -31,13 +36,13 @@
       "name": "Whale Grinder",
       "category": "weapons",
       "version": "1.0.0",
-      "build": "2026-12-01 11:51",
+      "build": "2026-12-01 12:05",
       "tagline": "A giant blade ripped from the spine of a dead whale.",
       "description": "Three tiers that transform in your hand, its own whale-tail charge gems, and a whale roar when you pull it free. Find the dead whale in the green water of the Ruins.",
       "file": "downloads/whale-grinder-1.0.0.zip",
       "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/whale-grinder-1.0.0.zip",
-      "size": 7064219,
-      "sha256": "ee4bb95dc24a71eb587739a24af38ba46f69d147115db6fb7f62c6609bd2fb51",
+      "size": 7064819,
+      "sha256": "7f3490ed4c03dc963bb8dd67ec4053470d7cccc8056878e9509bf54d8337f2cc",
       "page": "mods/whale-grinder/README.md"
     }
   ]

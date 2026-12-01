@@ -9,7 +9,7 @@ A leviathan washed into the Ruins and died there. Something is still stuck in it
 <p align="center">
   <a href="../../../../raw/main/downloads/whale-grinder-1.0.0.zip"><img alt="Download Whale Grinder" src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20Whale%20Grinder-ff8a2a?style=for-the-badge"></a>
   &nbsp;
-  <a href="../../../../raw/main/downloads/QueensBlacksmithInstaller.zip"><img alt="Or use the installer" src="https://img.shields.io/badge/or%20use%20the%20Installer-1c1815?style=for-the-badge"></a>
+  <a href="../../../../raw/main/downloads/QueensBlacksmithModManager.zip"><img alt="Or use the Mod Manager" src="https://img.shields.io/badge/or%20use%20the%20Mod%20Manager-1c1815?style=for-the-badge"></a>
 </p>
 
 ## What you get
@@ -29,7 +29,7 @@ A leviathan washed into the Ruins and died there. Something is still stuck in it
 
 ## Install
 
-**With the installer app:** tick *Whale Grinder* and press *Install / update selected*. [Get the installer.](../../README.md#️-the-installer)
+**With the Mod Manager:** tick *Whale Grinder* and press *Install / update*. [Get the Mod Manager.](../../README.md#️-the-mod-manager)
 
 **By itself:**
 1. Close Queen's Domain.

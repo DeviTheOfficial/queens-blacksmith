@@ -12,32 +12,42 @@
 <h3 align="center">New weapons for Queen's Domain, forged one at a time.</h3>
 
 <p align="center">
-  Every mod here is tested in game and comes with an installer that<br>
-  installs, updates and removes it cleanly, next to whatever other mods you run.
+  Every mod here is tested in game. The Mod Manager installs, updates, switches off<br>
+  and removes them cleanly, next to whatever other mods you run.
 </p>
 
 <p align="center">
-  <a href="../../raw/main/downloads/QueensBlacksmithInstaller.zip"><img alt="Download the installer" src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20the%20Installer-ff8a2a?style=for-the-badge&logoColor=white"></a>
+  <a href="../../raw/main/downloads/QueensBlacksmithModManager.zip"><img alt="Download the Mod Manager" src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20the%20Mod%20Manager-ff8a2a?style=for-the-badge&logoColor=white"></a>
 </p>
 
 ---
 
-## ⚒️ The Installer
+## ⚒️ The Mod Manager
 
 One small app for everything in the forge. Tick what you want, press one button.
 
 <p align="center">
-  <img src="assets/installer.png" alt="The Queen's Blacksmith installer" width="720">
+  <img src="assets/manager.png" alt="The Queen's Domain Blacksmith Mod Manager" width="760">
 </p>
 
-1. **[Download the installer](../../raw/main/downloads/QueensBlacksmithInstaller.zip)** and unzip it.
+| | |
+|---|---|
+| **Install / update** | Downloads the ticked mods, checks them, and installs or updates them. |
+| **Switch off / Switch on** | Turns a mod off without removing it, and back on again. Handy for finding out which mod is causing trouble. |
+| **Uninstall** | Removes a mod and everything it added. |
+| **Update everything** | Updates every installed mod that has a newer version here. |
+| **Play Queen's Domain** | Starts the game through Steam. |
+
+**Get started**
+
+1. **[Download the Mod Manager](../../raw/main/downloads/QueensBlacksmithModManager.zip)** and unzip it.
 2. Close Queen's Domain.
-3. Double-click **`Queens Blacksmith Installer.bat`**. It finds your game through Steam.
-4. Tick the mods you want and press **Install / update selected**.
+3. Double-click **`Queens Blacksmith Mod Manager.bat`**. It finds your game through Steam.
+4. Tick the mods you want and press **Install / update**.
 
-The list is read from this repo every time the app starts, so new mods and updates show up by themselves. A mod with a newer version here is marked **Update available**.
+The list is read from this repo every time the app starts, so new mods and updates show up by themselves, each with its status: *Not installed*, *Installed*, *Switched off* or *Update available*.
 
-> Windows may show a blue "Windows protected your PC" box the first time, because the installer is a script and not a signed program. Choose **More info**, then **Run anyway**. Everything it runs is in this repo for you to read: [`installer/`](installer).
+> Windows may show a blue "Windows protected your PC" box the first time, because the Mod Manager is a script and not a signed program. Choose **More info**, then **Run anyway**. Everything it runs is in this repo for you to read: [`manager/`](manager).
 
 ---
 
@@ -65,7 +75,7 @@ The list is read from this repo every time the app starts, so new mods and updat
 
 ### Maps · Enemies · Quality of Life
 
-Nothing on these anvils yet. When something is ready it gets its own section here and its own checkbox in the installer.
+Nothing on these anvils yet. When something is ready it gets its own section here and its own checkbox in the Mod Manager.
 
 ---
 
@@ -77,9 +87,9 @@ Nothing on these anvils yet. When something is ready it gets its own section her
 | **Nothing is replaced** | Every mod only adds new files. No game file and no other mod's file is overwritten. |
 | **Plays nice with other mods** | If you already use UE4SS, it is left exactly as it is: your version, your settings, your mod list. Only the mod's own folder is added. |
 | **Clean uninstall** | Uninstall removes only what was installed, and puts the game folder back the way it was. |
-| **Every mod stands alone** | Each mod is also a zip with its own `install.bat` and `uninstall.bat`, if you'd rather not use the app. |
+| **Every mod stands alone** | Each mod is also a zip with its own `install.bat` and `uninstall.bat`, if you'd rather not use the Mod Manager. |
 
-Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. If you don't have it, the installer adds it for you, and removes it again when the last mod that needed it is gone.
+Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. If you don't have it, the Mod Manager adds it for you, and removes it again when the last mod that needed it is gone.
 
 ---
 
@@ -106,6 +116,6 @@ Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. I
 - A game update can break a mod. If the game stops starting, uninstall the mods and wait for an update here.
 - Use at your own risk, and keep a backup of saves you care about.
 - UE4SS is by the [UE4SS-RE team](https://github.com/UE4SS-RE/RE-UE4SS), MIT licence.
-- For the curious: [how this repo and the installer work](docs/HOW_IT_WORKS.md).
+- For the curious: [how this repo and the Mod Manager work](docs/HOW_IT_WORKS.md).
 
 <p align="center"><sub>Forged by the Queen's Blacksmith 🔨</sub></p>
