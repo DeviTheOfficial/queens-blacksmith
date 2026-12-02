@@ -111,9 +111,9 @@ Some mods need [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), a script loader. I
 
 <table>
   <tr>
-    <td width="210"><img src="assets/blacksmith.jpg" alt="The Queen's Blacksmith" width="200"></td>
+    <td width="210"><img src="assets/blacksmith.png" alt="The Queen's Blacksmith: a cartoon head with long blond hair, round glasses and a moustache" width="200"></td>
     <td>
-      <h3><img src="assets/blacksmith-icon.png" alt="" width="34" align="top"> The Queen's Blacksmith</h3>
+      <h3>The Queen's Blacksmith</h3>
       <p>I make mods for Queen's Domain. Mostly weapons. Each one is built, tested in game, and put on the shelf here with its own mod manager.</p>
       <p>Found a bug or have an idea for the next blade? <a href="../../issues">Open an issue</a>. The Mod Manager has a button that copies everything I need for a bug report.</p>
     </td>
