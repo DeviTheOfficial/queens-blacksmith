@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Game" src="https://img.shields.io/badge/game-Queen's%20Domain-f2c66d?style=for-the-badge&labelColor=1c1815">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Steam%20%C2%B7%20Windows-ff8a2a?style=for-the-badge&labelColor=1c1815">
-  <img alt="Mods" src="https://img.shields.io/badge/mods%20forged-1-7fd08a?style=for-the-badge&labelColor=1c1815">
+  <img alt="Mods" src="https://img.shields.io/badge/mods%20forged-2-7fd08a?style=for-the-badge&labelColor=1c1815">
   <img alt="Saves" src="https://img.shields.io/badge/your%20saves-untouched-6fc3ff?style=for-the-badge&labelColor=1c1815">
 </p>
 
@@ -64,10 +64,19 @@ The list is read from this repo every time the app starts, so new mods and updat
   <tr>
     <td width="46%"><a href="mods/whale-grinder/README.md"><img src="assets/screenshots/tier1.jpg" alt="Whale Grinder"></a></td>
     <td>
-      <h3><a href="mods/whale-grinder/README.md">Whale Grinder</a> &nbsp;<code>v1.0.0</code></h3>
+      <h3><a href="mods/whale-grinder/README.md">Whale Grinder</a> &nbsp;<code>v1.1.0</code></h3>
       <b>A giant blade ripped from the spine of a dead whale.</b>
       <p>Three tiers that transform in your hand, its own whale-tail charge gems, and a whale roar when you pull it free. You don't get it from a menu: you find the carcass in the green water of the Ruins and take it.</p>
       <a href="mods/whale-grinder/README.md">Read more</a> &nbsp;·&nbsp; Install it with the <a href="#%EF%B8%8F-the-mod-manager">Mod Manager</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="46%"><a href="mods/d20-of-fate/README.md"><img src="assets/screenshots/d20-dragon.jpg" alt="D20 of Fate"></a></td>
+    <td>
+      <h3><a href="mods/d20-of-fate/README.md">D20 of Fate</a> &nbsp;<code>v1.0.0</code></h3>
+      <b>Throw the die. Fate rolls above your enemy's head.</b>
+      <p>A twenty-sided die you throw. The enemy freezes while the numbers shuffle like a slot machine: a 20 kills anything in a burst of gore, a 1 doubles its health and speed and leaves you at a tenth of yours. A gold dragon keeps it in its jaws, in the golden hall beneath the Green Ruins.</p>
+      <a href="mods/d20-of-fate/README.md">Read more</a> &nbsp;·&nbsp; Install it with the <a href="#%EF%B8%8F-the-mod-manager">Mod Manager</a>
     </td>
   </tr>
 </table>

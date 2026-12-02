@@ -31,14 +31,14 @@
       "id": "whale-grinder",
       "name": "Whale Grinder",
       "category": "weapons",
-      "version": "1.0.0",
-      "build": "2026-12-01 13:11",
+      "version": "1.1.0",
+      "build": "2026-12-01 19:43",
       "tagline": "A giant blade ripped from the spine of a dead whale.",
       "description": "Three tiers that transform in your hand, its own whale-tail charge gems, and a whale roar when you pull it free. Find the dead whale in the green water of the Ruins.",
-      "file": "downloads/whale-grinder-1.0.0.zip",
-      "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/whale-grinder-1.0.0.zip",
-      "size": 7064246,
-      "sha256": "48752dcfb3ed71677015b65b9aed2b65ad0818886005d433ca8cb178c5f12be9",
+      "file": "downloads/whale-grinder-1.1.0.zip",
+      "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/whale-grinder-1.1.0.zip",
+      "size": 7066175,
+      "sha256": "fa60b705b349a0d6948b9de00bbd56c5f9628de77063cd0fa4938aa9969a07cb",
       "page": "mods/whale-grinder/README.md",
       "image": "assets/screenshots/tier1.jpg",
       "thumb": "assets/thumbs/whale-grinder.jpg",
@@ -70,7 +70,7 @@
         },
         {
           "key": "F7 / F8",
-          "does": "Move the whale to you / put the sword back in it"
+          "does": "Move the whale to you / put the sword back in it (hold a Whale Grinder, or stand near the whale)"
         },
         {
           "key": "F9",
@@ -82,7 +82,54 @@
         }
       ],
       "changes": [
-        "First public release: three tiers, whale-tail charge gems, the whale in the Ruins."
+        "Fixed a rare crash while the game is loading.",
+        "F7 and F8 now only answer while you hold a Whale Grinder or stand near the whale, so they do not clash with other Blacksmith mods."
+      ]
+    },
+    {
+      "id": "d20-of-fate",
+      "name": "D20 of Fate",
+      "category": "weapons",
+      "version": "1.0.0",
+      "build": "2026-12-01 19:43",
+      "tagline": "Throw the die. Fate rolls above your enemy's head.",
+      "description": "A twenty-sided die of teal marble and old gold. Hit an enemy and it freezes while the numbers shuffle like a slot machine. A 20 kills anything on the spot in a burst of gore. A 1 doubles its health and speed and leaves you at a tenth of yours. Anything else hits as hard as the roll.",
+      "file": "downloads/d20-of-fate-1.0.0.zip",
+      "url": "https://raw.githubusercontent.com/DeviTheOfficial/queens-blacksmith/main/downloads/d20-of-fate-1.0.0.zip",
+      "size": 6470224,
+      "sha256": "a6826bae05b067877d96dd9ed5b5efa928a81ece81b335d75fcec3e92dcfb840",
+      "page": "mods/d20-of-fate/README.md",
+      "image": "assets/screenshots/d20-roll.jpg",
+      "thumb": "assets/thumbs/d20-of-fate.jpg",
+      "gallery": [
+        "assets/screenshots/d20-roll.jpg",
+        "assets/screenshots/d20-twenty.jpg",
+        "assets/screenshots/d20-one.jpg",
+        "assets/screenshots/d20-dragon.jpg",
+        "assets/screenshots/d20-jaws.jpg",
+        "assets/screenshots/d20-hand.jpg"
+      ],
+      "guide": [
+        "Find the gold dragon. It lies under the great stairs of the golden hall beneath the Green Ruins, with the die in its jaws.",
+        "Take the die, then equip it as a throwable in your inventory.",
+        "Throw it at an enemy and watch the roll: 20 kills, 1 curses, the rest hit as hard as the number."
+      ],
+      "keys": [
+        {
+          "key": "Ctrl + Shift + F10",
+          "does": "Switch the mod's keys on or off. They start off."
+        },
+        {
+          "key": "F7",
+          "does": "Move the dragon to you (with the D20 selected, or standing near it)"
+        },
+        {
+          "key": "F8",
+          "does": "Put the die back in the dragon's jaws, and the coins back round it"
+        }
+      ],
+      "changes": [
+        "First release: the die, the roll, and the gold dragon that keeps it."
       ]
     }
   ]

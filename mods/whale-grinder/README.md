@@ -2,7 +2,7 @@
 
 # 🐋 Whale Grinder
 
-**A giant blade ripped from the spine of a dead whale.** &nbsp;`weapon` · `v1.0.0`
+**A giant blade ripped from the spine of a dead whale.** &nbsp;`weapon` · `v1.1.0`
 
 A leviathan washed into the Ruins and died there. Something is still stuck in its back.
 
@@ -41,10 +41,15 @@ All mod keys are **off** until you press **Ctrl + Shift + F10** (press again to 
 |---|---|
 | **F6** | Transform the Whale Grinder to its next tier (I → II → III → I) while holding it |
 | **Z** | Fill the next charge gem |
-| **F7** | Move the whale to where you are standing |
-| **F8** | Put the sword back in the whale |
+| **F7** | Move the whale to where you are standing (while you hold a Whale Grinder, or stand near the whale) |
+| **F8** | Put the sword back in the whale (same rule) |
 | **F9** | Test mode: no damage, enemies ignore you |
 | **F11** | Photo tour: takes a set of screenshots by itself |
+
+## What's new in 1.1.0
+
+- Fixed a rare crash while the game is loading.
+- F7 and F8 now only answer while you hold a Whale Grinder or stand near the whale, so they do not clash with other Blacksmith mods.
 
 ## Good to know
 
